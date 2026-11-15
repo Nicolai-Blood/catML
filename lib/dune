@@ -1,2 +1,6 @@
 (library
  (name catml))
+
+(menhir (modules parser))
+
+(ocamllex lexer)

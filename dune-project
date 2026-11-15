@@ -2,25 +2,19 @@
 
 (name catml)
 
+(using menhir 3.0)
+
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github Nicolai-Blood/catML))
 
-(authors "Author Name <author@example.com>")
+(authors "Nicolai Blood")
 
-(maintainers "Maintainer Name <maintainer@example.com>")
-
-(license LICENSE)
-
-(documentation https://url/to/documentation)
+(license MIT)
 
 (package
  (name catml)
- (synopsis "A short synopsis")
- (description "A longer description")
- (depends ocaml)
- (tags
-  ("add topics" "to describe" your project)))
-
-; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html
+ (synopsis "CatML interpreter: ARITH with pairs, functions, and recursion")
+ (description "An interpreter for CatML, extending ARITH with pairs, functions, and recursive function forms.")
+ (depends ocaml menhir))
