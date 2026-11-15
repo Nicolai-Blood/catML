@@ -85,7 +85,8 @@ TODO
 TODO
 
 2. Did you use generative AI to assist you in implementing this project? If so, briefly explain how you used it and for which components.
-
+Yes most definately for getting the dune and opam stuff working. I do not think it was strictly needed but I did initially have a good bit of trouble when installing OPAM at the beginning of the semester. There were many multiple
+switches of different versions so I cleaned all that up and just being able to ask general questions about DUNE and OPAM behavior to AI was helpful. Never touched anything on my machine "itself" though
 TODO
 
 3. Did you make any design decisions that we should know about?
