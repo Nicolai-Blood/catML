@@ -41,10 +41,10 @@ let rec subst (x, v, e) : expr =
   match e with
   | Var y -> if x = y then v else (Var y)
   | Let(y,e1,e2) -> Let(y,subst(x,v,e1), if x = y then e2 else subst(x,v,e2))
-  | Fun(y, e) -> Fun(y, if y = x then e else subst(x, v, e))
+  | Fun(y,tp, e) -> Fun(y,tp, if y = x then e else subst(x, v, e))
   | App(e1, e2) -> App(subst(x, v, e1),subst(x, v, e2))
   | Bool _ | Int _ -> e
-  | Fix(f, y, body) -> if x = f || x = y then e else Fix(f, y, subst(x, v, body))
+  | Fix(f, tp, y, body) -> if x = f || x = y then e else Fix(f, tp, y, subst(x, v, body))
   | And(e1,e2) -> And(subst(x,v,e1), subst(x,v,e2))
   | Or(e1,e2) -> Or(subst(x,v,e1), subst(x,v,e2))
   | Not(e') -> Not(subst(x,v,e'))
@@ -66,7 +66,7 @@ type step_result = Step of expr | NotReducible
 let rec step (e : expr) : step_result =
    match e with
    | Bool _ | Int _ -> NotReducible
-   | Fun _ | Fix _ -> NotReducible (* Placeholder for now *)
+   | Fun _ | Fix _ -> NotReducible
    | Not (Bool b) -> Step (Bool (not b))
    | Not e1 ->
       begin match step e1 with
@@ -83,6 +83,7 @@ let rec step (e : expr) : step_result =
            | NotReducible -> NotReducible
           end
        end
+   | Fun (x, _, e) -> Step(subst(x, y, e))
    | Pair(e1, e2) ->
      begin match step e1 with
        | Step e1' -> Step(Pair(e1', e2))
@@ -113,8 +114,8 @@ let rec step (e : expr) : step_result =
            | NotReducible ->
              if not (is_val e2) then NotReducible else
              begin match e1 with
-              | Fun(x, body) -> Step(subst(x, e2, body))
-              | Fix(f, x, body) -> Step(subst(f, e1, subst(x, e2, body)))
+              | Fun(x, _, body) -> Step(subst(x, e2, body))
+              | Fix(f, _, x, body) -> Step(subst(f, e1, subst(x, e2, body)))
               | _ -> NotReducible
               end
            end
@@ -306,8 +307,8 @@ let rec string_of_expr e = match e with
    | Pair(e1, e2) -> "(" ^ string_of_expr e1 ^ "," ^ string_of_expr e2 ^ ")"
    | First e1 -> "(First " ^ string_of_expr e1 ^ ")"
    | Second e1 -> "(Second " ^ string_of_expr e1 ^ ")"
-   | Fun(x, e1) -> "(Fun " ^ x ^ "->" ^ string_of_expr e1 ^ ")"
-   | Fix(f, x, e1) -> "(Fix " ^ f ^ "." ^ x ^ " -> " ^ string_of_expr e1 ^ ")"
+   | Fun(x, tp, e1) -> "(Fun " ^ x ^ ":" ^ tp ^ "->" ^ string_of_expr e1 ^ ")"
+   | Fix(f, tp, x, e1) -> "(Fix " ^ f ^ "." ^ x ^ " -> " ^ string_of_expr e1 ^ ")"
    | App(e1, e2) -> "(" ^ string_of_expr e1 ^ " " ^ string_of_expr e2 ^ ")"
 
 
