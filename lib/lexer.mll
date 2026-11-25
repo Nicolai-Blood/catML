@@ -23,6 +23,15 @@ rule read =
   | "If" { IF }
   | "Then" { THEN }
   | "Else" { ELSE }
+  | "->" { ARROW }
+  | "," { COMMA }
+  | "First" { FIRST }
+  | "Second" { SECOND }
+  | "And" { AND }
+  | "Or" { OR }
+  | "Not" { NOT }
+  | "Fun" { FUN }
+  | "Fix" { FIX }
   | id { ID (Lexing.lexeme lexbuf) }
   | int { INT (int_of_string (Lexing.lexeme lexbuf)) }
   | eof { EOF }
