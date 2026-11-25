@@ -107,10 +107,15 @@ let rec step (e : expr) : step_result =
          if not (is_val e1) then NotReducible else
          begin match step e2 with
            | Step e2' -> Step (App (e1, e2'))
-           | NotReducible -> NotReducible
+           | NotReducible ->
              if not (is_val e2) then NotReducible else
              begin match e1 with
-               (* TODO: CONTINUE AND FINISH *)
+              | Fun(x, body) -> Step(subst(x, e2, body))
+              | Fix(f, x, body) -> Step(subst(f, e1, subst(x, e2, body)))
+              | _ -> NotReducible
+              end
+           end
+       end
    | Or (Bool b1, Bool b2) -> Step (Bool (b1 || b2))
    | Or (e1, e2) ->
       begin match step e1 with
@@ -264,7 +269,9 @@ let rec type_of_expr (g, e) : arith_type option =
       | Some(PAIR(_, tp2)) -> Some(tp2)
       | _ -> None
       end
-    end
+    | Fun _ | Fix _ | App _ -> None
+
+
 
 
 
@@ -293,7 +300,13 @@ let rec string_of_expr e = match e with
    | Mult (e1, e2) -> "(" ^ (string_of_expr e1) ^ " x " ^ (string_of_expr e2) ^ ")"
    | Equal (e1, e2) -> "(" ^ (string_of_expr e1) ^ " = " ^ (string_of_expr e2) ^ ")"
    | If(e1, e2, e3) -> "If " ^ (string_of_expr e1) ^ " Then " ^ (string_of_expr e2) ^ " Else " ^ (string_of_expr e3)
-   | Pair(e1, e2) -> "(" ^ string_of_expr e1 ^ "," ^ string_of_expr e2 ")"
+   | Pair(e1, e2) -> "(" ^ string_of_expr e1 ^ "," ^ string_of_expr e2 ^ ")"
+   | First e1 -> "(First " ^ string_of_expr e1 ^ ")"
+   | Second e1 -> "(Second " ^ string_of_expr e1 ^ ")"
+   | Fun(x, e1) -> "(Fun " ^ x ^ "->" ^ string_of_expr e1 ^ ")"
+   | Fix(f, x, e1) -> "(Fix " ^ f ^ "." ^ x ^ " -> " ^ string_of_expr e1 ^ ")"
+   | App(e1, e2) -> "(" ^ string_of_expr e1 ^ " " ^ string_of_expr e2 ^ ")"
+
 
 (*
   pretty_trace : expr -> bool -> unit

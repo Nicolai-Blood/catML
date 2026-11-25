@@ -32,6 +32,7 @@ rule read =
   | "Not" { NOT }
   | "Fun" { FUN }
   | "Fix" { FIX }
+  | "." { DOT }
   | id { ID (Lexing.lexeme lexbuf) }
   | int { INT (int_of_string (Lexing.lexeme lexbuf)) }
   | eof { EOF }

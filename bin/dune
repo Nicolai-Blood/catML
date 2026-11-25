@@ -1,4 +1,0 @@
-(executable
- (public_name catml)
- (name main)
- (libraries catml))
