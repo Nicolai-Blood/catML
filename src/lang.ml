@@ -2,6 +2,7 @@
    CatML Abstract Syntax
    ----------------------
 *)
+type arith_type = INT | BOOL | PAIR of arith_type * arith_type | FUN of arith_type * arith_type
 type var = string
 type expr =
      (* boolean expression forms *)
@@ -11,7 +12,9 @@ type expr =
      (* conditional expression form *)
      | If of expr * expr * expr
      (* Variables and let expressions *)
-     | Var of var | Let of var * expr * expr | Pair of expr * expr | Fun of var * expr | App of expr * expr | Fix of var * var * expr | First of expr | Second of expr
+     | Var of var | Let of var * expr * expr | Pair of expr * expr
+     (* App, Fix, First/Second and Fun *)
+     | App of expr * expr | Fix of var * arith_type * var * expr | Fun of var * arith_type * expr  | First of expr | Second of expr
 
      (* TODO: Add pairs; functions; and recursive functions *)
 
@@ -188,7 +191,7 @@ let rec multistep e = match step e with
 (* Type checking *)
 (*****************)
 
-type arith_type = INT | BOOL | PAIR of arith_type * arith_type | FUN of arith_type * arith_type
+(* ARITH TYPES WERE HERE!! *)
 (* TODO: add pairs and function types *)
 
 (* Define a type to represent finite maps/typing contexts *)
