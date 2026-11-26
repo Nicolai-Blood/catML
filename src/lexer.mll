@@ -33,6 +33,9 @@ rule read =
   | "Fun" { FUN }
   | "Fix" { FIX }
   | "." { DOT }
+  | ":" { COLON }
+  | "Int" { TYPE Lang.INT }
+  | "Bool" { TYPE Lang.BOOL }
   | id { ID (Lexing.lexeme lexbuf) }
   | int { INT (int_of_string (Lexing.lexeme lexbuf)) }
   | eof { EOF }

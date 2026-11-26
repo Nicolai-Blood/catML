@@ -83,7 +83,6 @@ let rec step (e : expr) : step_result =
            | NotReducible -> NotReducible
           end
        end
-   | Fun (x, _, e) -> Step(subst(x, y, e))
    | Pair(e1, e2) ->
      begin match step e1 with
        | Step e1' -> Step(Pair(e1', e2))
@@ -277,6 +276,8 @@ let rec type_of_expr (g, e) : arith_type option =
       | Some(tp1) -> Some(FUN (tp, tp1))
       | _ -> None
       end
+    | App(e1, e2) -> begin match type_of_expr (g, e1) with
+        | Some(FUN(tp1, tp2)) ->
     | Fix _ | App _ -> None
 
 

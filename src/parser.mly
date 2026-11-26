@@ -25,12 +25,14 @@ open Lang
 %token IN
 %token IF
 %token THEN
+%token COLON
+%token <Lang.arith_type> TYPE
 %token ELSE
 %token EOF
 
 %nonassoc IN
 %nonassoc ELSE
-%nonassoc ARROW
+%right ARROW
 %left OR
 %left AND
 %left EQUALS
