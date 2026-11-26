@@ -34,7 +34,7 @@ rule read =
   | "Fix" { FIX }
   | "." { DOT }
   | ":" { COLON }
-  | "Int" { TYPE Lang.INT }
+  | "Int" { TYPE Lang.INT } (* Automagically Upper? *)
   | "Bool" { TYPE Lang.BOOL }
   | id { ID (Lexing.lexeme lexbuf) }
   | int { INT (int_of_string (Lexing.lexeme lexbuf)) }

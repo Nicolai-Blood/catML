@@ -84,7 +84,3 @@ expr:
   | LPAREN; e=expr; RPAREN {e}
   | e1 = expr; e2 = expr { App(e1, e2) }
   ;
-
-
-  (* | LET; x = ID; EQAULS; e1 = expr; IN; e2 = expr { Let (x, e1, e2) }
-  | IF; e1 = expr; THEN; e2 = expr; ELSE; e3 = expr { If(e1, e2, e3) } *)
