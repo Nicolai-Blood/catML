@@ -273,7 +273,11 @@ let rec type_of_expr (g, e) : arith_type option =
       | Some(PAIR(_, tp2)) -> Some(tp2)
       | _ -> None
       end
-    | Fun _ | Fix _ | App _ -> None
+    | Fun (x,tp , e) -> begin match type_of_expr (extend(g, x, tp), e) with
+      | Some(tp1) -> Some(FUN (tp, tp1))
+      | _ -> None
+      end
+    | Fix _ | App _ -> None
 
 
 
