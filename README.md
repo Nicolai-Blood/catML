@@ -91,6 +91,7 @@ TODO
 
 3. Did you make any design decisions that we should know about?
 
+https://ocaml.org/manual/5.5/api/In_channel.html
 TODO
 
 4. Did you implement any of the extra credit features? Briefly summarize your work.

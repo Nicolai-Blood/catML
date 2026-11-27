@@ -277,8 +277,20 @@ let rec type_of_expr (g, e) : arith_type option =
       | _ -> None
       end
     | App(e1, e2) -> begin match type_of_expr (g, e1) with
-        | Some(FUN(tp1, tp2)) ->
-    | Fix _ | App _ -> None
+        | Some(FUN(tp1, tp2)) -> begin match type_of_expr (g, e2) with
+          | Some(t) when t = tp1 -> Some(tp2)
+          | _ -> None
+          end
+        | _ -> None
+        end
+    | Fix (f, tp, x, e) -> begin match tp with
+      | FUN(tp1, tp2) -> begin match type_of_expr(extend(extend(g, f, tp),x, tp2), e) with
+        | Some(t') when t' = tp2 -> Some(tp)
+        | _ -> None
+        end
+      | _ -> None
+      end
+
 
 
 
@@ -312,7 +324,7 @@ let rec string_of_expr e = match e with
    | Pair(e1, e2) -> "(" ^ string_of_expr e1 ^ "," ^ string_of_expr e2 ^ ")"
    | First e1 -> "(First " ^ string_of_expr e1 ^ ")"
    | Second e1 -> "(Second " ^ string_of_expr e1 ^ ")"
-   | Fun(x, tp, e1) -> "(Fun " ^ x ^ ":" ^ tp ^ "->" ^ string_of_expr e1 ^ ")"
+   | Fun(x, tp, e1) -> "(Fun " ^ x ^ ":" ^ "->" ^ string_of_expr e1 ^ ")"
    | Fix(f, tp, x, e1) -> "(Fix " ^ f ^ "." ^ x ^ " -> " ^ string_of_expr e1 ^ ")"
    | App(e1, e2) -> "(" ^ string_of_expr e1 ^ " " ^ string_of_expr e2 ^ ")"
 

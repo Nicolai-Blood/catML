@@ -79,8 +79,8 @@ expr:
   | LPAREN; e1 = expr; COMMA; e2= expr; RPAREN { Pair(e1, e2) }
   | FIRST; e = expr { First e }
   | SECOND; e = expr { Second e }
-  | FUN; x = ID; ARROW; e = expr { Fun(x, e) }
-  | FIX; f = ID; DOT; x = ID; ARROW; e = expr { Fix(f, x, e) }
+  | FUN; LPAREN; x = ID; COLON; t = TYPE; RPAREN; ARROW; e = expr { Fun(x, t, e) }
+  | FIX; f = ID; COLON; t = TYPE; DOT; x = ID; ARROW; e = expr { Fix(f, t, x, e) }
   | LPAREN; e=expr; RPAREN {e}
   | e1 = expr; e2 = expr { App(e1, e2) }
   ;
