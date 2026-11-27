@@ -284,7 +284,7 @@ let rec type_of_expr (g, e) : arith_type option =
         | _ -> None
         end
     | Fix (f, tp, x, e) -> begin match tp with
-      | FUN(tp1, tp2) -> begin match type_of_expr(extend(extend(g, f, tp),x, tp2), e) with
+      | FUN(tp1, tp2) -> begin match type_of_expr(extend(extend(g, f, tp),x, tp1), e) with
         | Some(t') when t' = tp2 -> Some(tp)
         | _ -> None
         end

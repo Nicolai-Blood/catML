@@ -1,0 +1,1 @@
+Let fact = Fix (f : Int -> Int).n -> If n = 0 Then 1 Else n * f (n + -1) In fact 3
