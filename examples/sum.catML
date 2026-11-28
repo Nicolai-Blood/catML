@@ -1,0 +1,1 @@
+Let sum = Fix (f : Int -> Int).i -> If i = 0 Then 0 Else i + f (i + -1) In sum 5
