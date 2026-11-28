@@ -6,31 +6,6 @@ This repository contains a (template) implementation of CatML, an ML variant use
 
 This repository can be built with [`dune`](https://github.com/ocaml/dune), a build system for OCaml projects. It helps manage linking when your project is made up of multiple `.ml` files.
 
-### Install `dune`
-
-Check if dune is already installed via the following terminal command:
-
-```
-$ dune --version
-```
-
-If the command is not found, you can install it via `opam` [(detailed instructions)](https://dune.readthedocs.io/en/latest/howto/install-dune.html).
-
-```
-$ opam install dune
-$ eval $(opam config env)
-$ dune --version
-```
-
-### Build the project
-
-With `dune` installed, you can build the project by running `dune build` from the command line.
-
-```
-$ dune build
-```
-
-You can also access the project modules by running `dune utop`, which will build the project and then open the `utop` toplevel. Different files (such as `src/lang.ml`) correspond to OCaml modules, and data structures (such as the `Var` constructor in the CatML AST) can be accessed via `CatML.Lang.Bool`, where `CatML` is the overall name of the project.
 
 ### Structure of the repository
 
